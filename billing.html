@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - MediCare</title>
+    <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>MediCare</h2>
+        <p class="sidebar-subtitle">Hospital Management</p>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="staff.html">Staff</a>
+        <a href="billing.html" class="active">Billing</a>
+
+        <a href="#" class="logout" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Billing Management</h1>
+            <p>Manage patient bills and payments</p>
+        </header>
+
+        <section class="summary-card">
+            <h3>Total Bills</h3>
+            <h2 id="totalBills">0</h2>
+        </section>
+
+        <section class="form-section">
+            <h2>Create New Bill</h2>
+
+            <form id="billingForm">
+                <input type="text" id="patientName" placeholder="Patient Name" required>
+
+                <input type="text" id="patientId" placeholder="Patient ID" required>
+
+                <input type="date" id="billDate" required>
+
+                <input type="text" id="service" placeholder="Service / Description" required>
+
+                <input type="number" id="amount" placeholder="Amount (₹)" min="0.01" step="0.01" required>
+
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                    <option value="Insurance">Insurance</option>
+                </select>
+
+                <select id="paymentStatus" required>
+                    <option value="">Select Payment Status</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+
+                <button type="submit" id="submitButton">Add Bill</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2>Billing Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Patient</th>
+                        <th>Patient ID</th>
+                        <th>Date</th>
+                        <th>Service</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="billingTable"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="billing.js"></script>
+</body>
+</html>
